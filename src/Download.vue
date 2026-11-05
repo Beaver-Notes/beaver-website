@@ -80,6 +80,8 @@ export default {
     },
     methods: {
         startImageRotation() {
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+                return; // static hero image for reduced-motion users
             this.intervalId = setInterval(() => {
                 this.currentImageIndex =
                     (this.currentImageIndex + 1) % this.images.length;
@@ -146,11 +148,7 @@ export default {
                     this.archOptions = ["Universal"];
                     break;
                 case "Linux":
-                    this.archOptions = [
-                        "Flatpak",
-                        "AppImage x64",
-                        "AppImage ARM64",
-                    ];
+                    this.archOptions = ["Flatpak"];
                     break;
             }
             this.selectedArch = this.archOptions[0];
