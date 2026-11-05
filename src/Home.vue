@@ -364,6 +364,8 @@ export default {
     },
     mounted() {
         this.$nextTick(() => this.measurePill()); // set initial width, no animation
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+            return; // static headline for reduced-motion users
         this.carouselTimer = setInterval(() => {
             if (this.carouselIndex < this.carouselWords.length - 1) {
                 this.carouselIndex++;
@@ -407,5 +409,12 @@ export default {
 }
 .title-pulse {
     animation: title-pulse 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-entrance,
+    .title-pulse {
+        animation: none;
+    }
 }
 </style>

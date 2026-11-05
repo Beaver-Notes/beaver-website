@@ -17,7 +17,7 @@
         <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-5">
             <!-- yellow: checklist / notes -->
             <div
-                class="rounded-sticker bg-sticker-yellow dark:bg-yellow-900/40 p-6 shadow-sticker border border-black/5 dark:border-white/10 text-left transition-transform hover:-translate-y-1 duration-300"
+                class="rounded-sticker bg-sticker-yellow dark:bg-yellow-900/40 p-6 shadow-sticker border border-black/5 dark:border-white/10 text-left motion-safe:transition-transform motion-safe:hover:-translate-y-1 duration-300"
             >
                 <div
                     class="bg-white/90 dark:bg-neutral-900 rounded-2xl p-4 shadow-sm"
@@ -63,7 +63,7 @@
 
             <!-- coral: presence / collab -->
             <div
-                class="rounded-sticker bg-sticker-coral dark:bg-red-900/30 p-6 shadow-sticker border border-black/5 dark:border-white/10 text-left transition-transform hover:-translate-y-1 duration-300"
+                class="rounded-sticker bg-sticker-coral dark:bg-red-900/30 p-6 shadow-sticker border border-black/5 dark:border-white/10 text-left motion-safe:transition-transform motion-safe:hover:-translate-y-1 duration-300"
             >
                 <div
                     class="bg-white/90 dark:bg-neutral-900 rounded-2xl p-4 shadow-sm flex items-center gap-3"
@@ -104,7 +104,7 @@
 
             <!-- green: tactile / drawing -->
             <div
-                class="rounded-sticker bg-sticker-green dark:bg-green-900/30 p-6 shadow-sticker border border-black/5 dark:border-white/10 text-left transition-transform hover:-translate-y-1 duration-300"
+                class="rounded-sticker bg-sticker-green dark:bg-green-900/30 p-6 shadow-sticker border border-black/5 dark:border-white/10 text-left motion-safe:transition-transform motion-safe:hover:-translate-y-1 duration-300"
             >
                 <div
                     class="bg-white/90 dark:bg-neutral-900 rounded-2xl p-4 shadow-sm"
@@ -137,7 +137,7 @@
 
             <!-- blue: dev / sync -->
             <div
-                class="rounded-sticker bg-sticker-blue dark:bg-blue-900/30 p-6 shadow-sticker border border-black/5 dark:border-white/10 text-left transition-transform hover:-translate-y-1 duration-300"
+                class="rounded-sticker bg-sticker-blue dark:bg-blue-900/30 p-6 shadow-sticker border border-black/5 dark:border-white/10 text-left motion-safe:transition-transform motion-safe:hover:-translate-y-1 duration-300"
             >
                 <div
                     class="bg-neutral-900 text-white rounded-2xl p-4 shadow-sm font-mono text-xs"
