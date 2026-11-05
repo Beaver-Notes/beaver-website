@@ -28,7 +28,7 @@
               class="fixed inset-0 z-50 w-screen flex items-center justify-center"
             >
               <div
-                class="bg-white dark:bg-neutral-800 p-6 rounded-lg shadow-xl max-w-3xl text-left"
+                class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-xl max-w-3xl text-left"
               >
                 <div class="flex items-start">
                   <div
@@ -100,7 +100,7 @@
               class="fixed inset-0 z-50 w-screen flex items-center justify-center"
             >
               <div
-                class="bg-white dark:bg-neutral-800 p-6 rounded-lg shadow-xl max-w-3xl text-left"
+                class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-xl max-w-3xl text-left"
               >
                 <div class="flex items-start">
                   <div
@@ -223,7 +223,7 @@
               class="fixed inset-0 z-50 w-screen flex items-center justify-center"
             >
               <div
-                class="bg-white dark:bg-neutral-800 p-6 rounded-lg shadow-xl max-w-3xl text-left"
+                class="bg-white dark:bg-neutral-800 p-6 rounded-xl shadow-xl max-w-3xl text-left"
               >
                 <div class="flex items-start">
                   <div

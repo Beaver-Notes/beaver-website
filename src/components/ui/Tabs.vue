@@ -2,10 +2,10 @@
   <div class="w-full mx-auto">
     <!-- Cards -->
     <div class="relative h-auto sm:h-80 overflow-hidden">
-      <transition name="fade" mode="out-in">
+      <transition name="tab-spring" mode="out-in">
         <div
           :key="cards[active - 1].id"
-          class="inset-0 rounded-lg flex flex-col justify-center overflow-hidden max-h-full"
+          class="inset-0 rounded-xl flex flex-col justify-center overflow-hidden max-h-full"
           :class="cards[active - 1].bg"
         >
           <p
@@ -30,7 +30,7 @@
       >
         <!-- Sliding highlight -->
         <div
-          class="absolute left-0 top-1 bottom-1 rounded-full transition-all duration-300 ease-out"
+          class="absolute left-0 top-1 bottom-1 rounded-full"
           :style="highlightStyle"
           :class="cards[active - 1].highlightBg"
         />
@@ -41,11 +41,11 @@
           :key="btn.id"
           :ref="(el) => (btnRefs[index] = el)"
           @click="active = btn.id"
-          class="relative z-10 flex-1 px-3 py-2 text-center font-semibold transition-colors duration-300 rounded-full text-sm sm:text-base px-4"
+          class="relative z-10 flex-1 px-3 py-2 text-center font-semibold rounded-full text-sm sm:text-base px-4 active:scale-[0.97] transition-all duration-150"
           :class="
             active === btn.id
               ? 'text-white'
-              : 'text-neutral-700 dark:text-neutral-100 dark:text-neutral-300'
+              : 'text-neutral-700 dark:text-neutral-100 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white'
           "
         >
           <span class="block truncate">{{ btn.label }}</span>
@@ -93,6 +93,7 @@ function updateHighlight() {
   highlightStyle.value = {
     width: width + "px",
     transform: `translateX(${left}px)`,
+    transition: "all 300ms cubic-bezier(0.22, 1, 0.36, 1)",
   };
 }
 
@@ -138,12 +139,20 @@ watch(
 </script>
 
 <style scoped>
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s ease;
+.tab-spring-enter-active {
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.fade-enter-from,
-.fade-leave-to {
+.tab-spring-leave-active {
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tab-spring-enter-from {
   opacity: 0;
+  transform: translateY(6px) scale(0.99);
+}
+.tab-spring-leave-to {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.99);
 }
 </style>

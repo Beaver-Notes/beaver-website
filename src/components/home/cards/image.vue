@@ -13,12 +13,24 @@
           >larva (caterpillar.)</mark
         >
       </p>
-      <div class="relative h-auto overflow-hidden">
-        <img
-          src="https://upload.wikimedia.org/wikipedia/commons/3/37/Papilionidae_-_Papilio_machaon-2.JPG"
-          alt="Butterfly Life Cycle"
-          class="w-full object-cover"
-        />
+      <!-- Mirrors ImageNodeView: bn-image-node + bn-image-frame + resize handles -->
+      <div class="bn-image-node is-selected" data-layout="block">
+        <div class="bn-image-frame has-explicit-width">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/3/37/Papilionidae_-_Papilio_machaon-2.JPG"
+            alt="Butterfly Life Cycle"
+          />
+          <button
+            type="button"
+            class="bn-image-resize-handle bn-image-resize-handle--left"
+            aria-label="Resize image from the left"
+          />
+          <button
+            type="button"
+            class="bn-image-resize-handle bn-image-resize-handle--right"
+            aria-label="Resize image from the right"
+          />
+        </div>
       </div>
       <p class="mt-2">
         It then grows rapidly before entering the
@@ -36,3 +48,62 @@
 </template>
 
 <script setup></script>
+
+<style scoped>
+.bn-image-node {
+  display: block;
+  clear: both;
+  max-width: 100%;
+  margin-top: 1em;
+  margin-bottom: 1em;
+  text-align: center;
+}
+.bn-image-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+.bn-image-frame img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+.bn-image-frame.has-explicit-width img {
+  width: 100%;
+}
+.bn-image-node.is-selected .bn-image-frame img {
+  outline: 1px solid rgb(var(--color-primary, 251 191 36) / 0.2);
+}
+.bn-image-resize-handle {
+  position: absolute;
+  top: 50%;
+  width: 0.5rem;
+  height: 4.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(251 191 36 / 0.45);
+  box-shadow:
+    0 6px 18px rgba(148, 163, 184, 0.26),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+  cursor: ew-resize;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.92);
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 2;
+  touch-action: none;
+}
+.bn-image-node.is-selected .bn-image-resize-handle {
+  opacity: 1;
+  pointer-events: auto;
+}
+.bn-image-resize-handle--left {
+  left: 0.5rem;
+}
+.bn-image-resize-handle--right {
+  right: 0.5rem;
+}
+</style>

@@ -1,195 +1,85 @@
 <template>
-  <div ref="container" class="sync-container">
-    <svg
-      class="w-full aspect-square max-w-[320px] mx-auto"
-      viewBox="0 0 320 320"
-      preserveAspectRatio="xMidYMid meet"
+  <!-- Mirrors MobileSyncStrip: status pill with icon + phase text + sync-now + progress -->
+  <div
+    class="mx-auto w-full rounded-2xl bg-white/95 px-3 py-2 shadow-lg ring-1 ring-black/5 backdrop-blur-xl dark:bg-neutral-900/95 dark:ring-white/10"
+  >
+    <p
+      class="mb-1.5 text-left text-[10px] font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500"
     >
-      <defs>
-        <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#fbbf24" />
-          <stop offset="50%" stop-color="#fbbf24" />
-          <stop offset="100%" stop-color="#fbbf24" />
-        </linearGradient>
-      </defs>
-
-      <!-- Animated circle -->
-      <circle
-        cx="160"
-        cy="160"
-        r="100"
-        stroke="#fbbf24"
-        stroke-width="3"
-        fill="none"
-        stroke-dasharray="628"
-        :stroke-dashoffset="circleOffset"
-        class="circle-anim"
+      Live · press Sync now
+    </p>
+    <div role="status" aria-live="polite" class="flex w-full items-center gap-2">
+      <RiCheckLine
+        v-if="idle"
+        class="h-4 w-4 shrink-0 text-green-500"
       />
-
-      <!-- Circular inward arcs -->
-      <path
-        d="M160 60 A70 70 0 0 0 260 160"
-        class="line delay-0"
-        :class="{ show: animate }"
+      <RiLoopRightLine
+        v-else
+        class="h-4 w-4 shrink-0 animate-spin text-primary motion-reduce:animate-none"
       />
-      <path
-        d="M260 160 A70 70 0 0 0 160 260"
-        class="line delay-1"
-        :class="{ show: animate }"
+      <span
+        class="min-w-0 flex-1 truncate text-left text-sm text-neutral-800 dark:text-neutral-200"
+      >
+        {{ status }}
+      </span>
+      <span
+        class="shrink-0 text-xs text-neutral-500 dark:text-neutral-400"
+      >
+        {{ stamp }}
+      </span>
+      <button
+        type="button"
+        :disabled="syncing"
+        class="shrink-0 rounded-xl px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/10 active:scale-95 disabled:cursor-default disabled:opacity-40"
+        @click="run"
+      >
+        {{ syncing ? "Syncing…" : "Sync now" }}
+      </button>
+    </div>
+    <div class="mt-1.5 h-1 rounded bg-primary/20">
+      <div
+        class="h-1 rounded bg-primary transition-all duration-300"
+        :style="{ width: progress + '%' }"
       />
-      <path
-        d="M160 260 A70 70 0 0 0 60 160"
-        class="line delay-2"
-        :class="{ show: animate }"
-      />
-      <path
-        d="M60 160 A70 70 0 0 0 160 60"
-        class="line delay-3"
-        :class="{ show: animate }"
-      />
-
-      <!-- Nodes as SVG circles with text labels -->
-      <g v-for="(node, i) in nodes" :key="i">
-        <circle
-          :cx="node.cx"
-          :cy="node.cy"
-          r="16"
-          :class="[
-            'stroke-gray-500',
-            'stroke-2',
-            'transition-transform duration-300',
-            'cursor-default',
-            'fill-neutral-500 dark:fill-neutral-800', // Tailwind for light/dark fill
-          ]"
-        />
-        <text
-          :x="node.cx"
-          :y="node.cy + 5"
-          fill="white"
-          font-size="14"
-          font-family="sans-serif"
-          font-weight="600"
-          text-anchor="middle"
-          pointer-events="none"
-        >
-          {{ node.label }}
-        </text>
-      </g>
-    </svg>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from "vue";
+import { ref, computed, onBeforeUnmount } from "vue";
+import { RiLoopRightLine, RiCheckLine } from "@remixicon/vue";
 
-const animate = ref(false);
-const circleOffset = ref(628); // circumference 2πr = 2*3.1416*100 ≈ 628
-const radius = 100;
-const centerX = 160;
-const centerY = 160;
+const phases = ["Encrypting changes…", "Pushing 3 notes…", "Fetching updates…"];
+const syncing = ref(false);
+const idle = computed(() => !syncing.value);
+const status = ref("Up to date");
+const stamp = ref("just now");
+const progress = ref(100);
 
-const nodes = ["A", "B", "C", "D"].map((label, i) => {
-  const angle = (i * 90 - 90) * (Math.PI / 180);
-  return {
-    label,
-    cx: centerX + radius * Math.cos(angle),
-    cy: centerY + radius * Math.sin(angle),
-  };
-});
+let timer = null;
+let step = 0;
 
-const container = ref(null);
-let animationInterval = null;
-let observer = null;
-
-function startAnimation() {
-  animate.value = true;
-  let dash = 628;
-  circleOffset.value = dash;
-
-  if (animationInterval) clearInterval(animationInterval);
-
-  animationInterval = setInterval(() => {
-    dash -= 15;
-    if (dash <= 0) {
-      dash = 0;
-      clearInterval(animationInterval);
-      animationInterval = null;
+function run() {
+  if (syncing.value) return;
+  syncing.value = true;
+  step = 0;
+  progress.value = 6;
+  status.value = phases[0];
+  timer = setInterval(() => {
+    step += 1;
+    progress.value = Math.min(100, progress.value + 24);
+    status.value = phases[step % phases.length];
+    if (progress.value >= 100) {
+      clearInterval(timer);
+      timer = null;
+      syncing.value = false;
+      status.value = "Up to date";
+      stamp.value = "just now";
     }
-    circleOffset.value = dash;
-  }, 30);
+  }, 500);
 }
-
-function resetAnimation() {
-  animate.value = false;
-  circleOffset.value = 628;
-  if (animationInterval) {
-    clearInterval(animationInterval);
-    animationInterval = null;
-  }
-}
-
-onMounted(() => {
-  observer = new IntersectionObserver(
-    ([entry]) => {
-      if (entry.isIntersecting) {
-        // Start animation when element enters viewport
-        startAnimation();
-      } else {
-        // Reset animation when element leaves viewport (allow replay)
-        resetAnimation();
-      }
-    },
-    {
-      threshold: 0.5, // 50% visible to trigger
-    }
-  );
-  if (container.value) {
-    observer.observe(container.value);
-  }
-});
 
 onBeforeUnmount(() => {
-  if (observer && container.value) {
-    observer.unobserve(container.value);
-  }
-  if (animationInterval) clearInterval(animationInterval);
+  if (timer) clearInterval(timer);
 });
 </script>
-
-<style scoped>
-.sync-container {
-  width: 100%;
-  max-width: 320px;
-  margin: 0 auto;
-}
-
-.line {
-  stroke: url(#g);
-  stroke-width: 3;
-  fill: none;
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
-  transition: stroke-dashoffset 2.5s ease-in-out;
-}
-
-.line.show {
-  stroke-dashoffset: 0;
-}
-
-.delay-0 {
-  transition-delay: 0.4s;
-}
-.delay-1 {
-  transition-delay: 0.8s;
-}
-.delay-2 {
-  transition-delay: 1.2s;
-}
-.delay-3 {
-  transition-delay: 1.6s;
-}
-
-.circle-anim {
-  transition: stroke-dashoffset 2.5s ease-in-out;
-}
-</style>

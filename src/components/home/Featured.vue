@@ -1,8 +1,8 @@
 <template>
   <div class="container pb-6 mx-auto px-4">
     <h3 class="text-xl text-amber-500 font-bold text-center">Testimonials</h3>
-    <h1 class="text-4xl dark:text-white font-bold text-center mb-12">
-      What People Think
+    <h1 class="text-4xl dark:text-white font-bold text-center mb-12" style="letter-spacing: -0.02em">
+      Loved by people who value their privacy
     </h1>
     <div class="grid gap-6 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
       <!-- It's Foss -->

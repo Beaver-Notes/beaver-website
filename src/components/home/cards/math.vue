@@ -1,4 +1,3 @@
-// Math.vue
 <template>
   <div
     contenteditable="true"
@@ -8,8 +7,13 @@
     <p class="mb-2">
       To understand the quantum behavior of a particle in a potential, we begin
       with the time-dependent Schrödinger equation:
-    <div ref="output" />
     </p>
+    <!-- Mirrors MathBlock: bordered neutral block, KaTeX fleqn htmlAndMathml -->
+    <div
+      class="overflow-x-auto max-w-full border bg-neutral-50 dark:bg-neutral-900 cursor-text min-h-20 p-2 rounded-xl"
+    >
+      <p ref="output" class="select-none pl-2" />
+    </div>
   </div>
 </template>
 
@@ -28,6 +32,8 @@ export default {
       katex.render(latexInput, output.value, {
         displayMode: true,
         throwOnError: false,
+        fleqn: true,
+        output: 'htmlAndMathml',
       })
     })
 

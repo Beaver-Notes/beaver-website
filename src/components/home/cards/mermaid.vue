@@ -8,7 +8,14 @@
       The following Mermaid diagram shows the simple stages of the butterfly
       life cycle:
     </p>
-    <VueMermaidRender :content="content" />
+    <!-- Mirrors MermaidBlock: neutral bordered block, click to edit, pointer-events-none render -->
+    <div class="relative">
+      <div
+        class="w-full max-w-full overflow-x-auto bg-neutral-50 dark:bg-neutral-900 pointer-events-none p-2 border min-h-20 rounded-xl"
+      >
+        <VueMermaidRender :content="content" />
+      </div>
+    </div>
   </div>
 </template>
 
