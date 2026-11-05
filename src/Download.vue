@@ -4,7 +4,8 @@ import {
     RiAppleFill,
     RiArrowDownSLine,
     RiArrowRightUpLine,
-} from "vue-remix-icons";
+    RiTerminalLine,
+} from "@remixicon/vue";
 import { h } from "vue";
 import AppIcon1 from "@/assets/icons/AppIcon-1.webp";
 import AppIcon2 from "@/assets/icons/AppIcon-2.webp";
@@ -41,7 +42,8 @@ export default {
     },
     data() {
         return {
-            version: "4.4.0",
+            version: "5.0.0-beta.2",
+            date: "August 13, 2026",
             currentImageIndex: 0,
             intervalId: null,
             detectedOS: null,
@@ -128,12 +130,6 @@ export default {
                 Linux: {
                     Flatpak:
                         "https://flathub.org/en/apps/com.beavernotes.beavernotes",
-                    "Debian x64": `https://github.com/Beaver-Notes/Beaver-Notes/releases/download/${this.version}/Beaver-notes_${this.version}_amd64.deb`,
-                    "Debian ARM64": `https://github.com/Beaver-Notes/Beaver-Notes/releases/download/${this.version}/Beaver-notes_${this.version}_arm64.deb`,
-                    "RPM x64": `https://github.com/Beaver-Notes/Beaver-Notes/releases/download/${this.version}/Beaver-notes-${this.version}.x86_64.rpm`,
-                    "RPM ARM64": `https://github.com/Beaver-Notes/Beaver-Notes/releases/download/${this.version}/Beaver-notes-${this.version}.aarch64.rpm`,
-                    "AppImage x64": `https://github.com/Beaver-Notes/Beaver-Notes/releases/download/${this.version}/Beaver-notes-${this.version}.AppImage`,
-                    "AppImage ARM64": `https://github.com/Beaver-Notes/Beaver-Notes/releases/download/${this.version}/Beaver-notes-${this.version}-arm64.AppImage`,
                 },
             };
         },
@@ -152,10 +148,6 @@ export default {
                 case "Linux":
                     this.archOptions = [
                         "Flatpak",
-                        "Debian x64",
-                        "Debian ARM64",
-                        "RPM x64",
-                        "RPM ARM64",
                         "AppImage x64",
                         "AppImage ARM64",
                     ];
@@ -233,8 +225,23 @@ export default {
 };
 </script>
 
+<style>
+.carousel-img {
+    opacity: 0;
+    transform: scale(0.95);
+    transition:
+        opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.carousel-active {
+    opacity: 1;
+    transform: scale(1);
+}
+</style>
+
 <template>
     <div
+        data-tour="get-hero"
         class="min-h-screen mx-auto max-w-2xl pt-32 space-y-6 px-4 text-center"
     >
         <!-- Logo -->
@@ -244,10 +251,10 @@ export default {
                 :key="index"
                 :src="img"
                 alt="Screenshot"
-                class="absolute inset-0 w-full h-full object-cover object-top rounded-[42px] shadow-lg transition-opacity duration-700"
+                class="absolute inset-0 w-full h-full object-cover object-top rounded-[42px] shadow-lg carousel-img"
                 :class="{
-                    'opacity-100 z-10': currentImageIndex === index,
-                    'opacity-0 z-0': currentImageIndex !== index,
+                    'carousel-active z-0': currentImageIndex === index,
+                    'z-0': currentImageIndex !== index,
                 }"
             />
         </div>
@@ -258,11 +265,15 @@ export default {
         >
             <span class="font-semibold">{{ version }}</span>
             <span class="mx-2">|</span>
-            <span>April 18, 2026</span>
+            <span>{{ date }}</span>
         </div>
 
         <!-- Desktop Download (hide on mobile) -->
-        <div v-if="!isMobile" class="mt-8 flex justify-center">
+        <div
+            v-if="!isMobile"
+            class="mt-8 rounded-[28px] bg-sticker-yellow dark:bg-yellow-900/40 border border-black/10 dark:border-white/10 shadow-sticker p-6"
+        >
+            <div class="flex justify-center">
             <div class="relative w-full max-w-md">
                 <!-- OS Selector top-left -->
                 <div class="absolute top-0 left-0 flex items-center gap-1">
@@ -325,7 +336,7 @@ export default {
                 <!-- Download Button -->
                 <button
                     @click="downloadFile"
-                    class="w-full mt-10 px-6 py-2.5 bg-amber-400 text-white font-semibold rounded-lg shadow hover:bg-amber-400/90 transition"
+                    class="w-full mt-10 px-6 py-2.5 bg-amber-400 text-white font-semibold rounded-xl shadow hover:bg-amber-400/90 transition-all active:scale-[0.97]"
                 >
                     Download Now
                 </button>
@@ -344,28 +355,130 @@ export default {
                     <!-- Copy button -->
                     <button
                         @click="copyCommand(cliCommand)"
-                        class="shrink-0 px-2 py-1 rounded-md text-xs font-sans bg-neutral-200 dark:bg-neutral-700 hover:bg-neutral-300 dark:hover:bg-neutral-600 transition"
+                        class="shrink-0 px-2 py-1 rounded-md text-xs font-sans bg-neutral-200 dark:bg-neutral-700 hover:bg-neutral-300 dark:hover:bg-neutral-600 transition-all active:scale-95"
                         title="Copy command"
                     >
                         Copy
                     </button>
                 </div>
             </div>
+            </div>
+        </div>
+
+        <!-- Other ways to get Beaver (Packages) -->
+        <div
+            id="packages"
+            data-tour="packages"
+            class="rounded-[28px] border border-black/10 dark:border-white/10 bg-white dark:bg-neutral-900 shadow-sticker p-6 text-left"
+        >
+            <p class="text-sm font-semibold text-amber-500 mb-2">
+                Also on mobile
+            </p>
+            <p class="text-lg font-bold text-neutral-900 dark:text-white">
+                Prefer a package manager?
+            </p>
+            <div class="mt-4 space-y-3 text-sm">
+                <div>
+                    <p class="font-semibold text-neutral-900 dark:text-white">
+                        🍻 Homebrew
+                    </p>
+                    <p class="text-neutral-600 dark:text-neutral-300">
+                        To install Beaver Notes on macOs through homebrew, run
+                        the following command:
+                    </p>
+                    <pre
+                        class="mt-1 rounded-xl bg-neutral-100 dark:bg-neutral-800 p-2 font-mono overflow-x-auto"
+                    ><code>brew install --cask beaver-notes</code></pre>
+                </div>
+                <div>
+                    <p class="font-semibold text-neutral-900 dark:text-white">
+                        🔩 AUR
+                    </p>
+                    <p class="text-neutral-600 dark:text-neutral-300">
+                        To install Beaver Notes on Arch Linux through the AUR:
+                    </p>
+                    <pre
+                        class="mt-1 rounded-xl bg-neutral-100 dark:bg-neutral-800 p-2 font-mono overflow-x-auto"
+                    ><code>yay -S beaver-notes</code></pre>
+                </div>
+                <div>
+                    <p class="font-semibold text-neutral-900 dark:text-white">
+                        📦 Flathub
+                    </p>
+                    <pre
+                        class="mt-1 rounded-xl bg-neutral-100 dark:bg-neutral-800 p-2 font-mono overflow-x-auto"
+                    ><code>flatpak install flathub com.beavernotes.beavernotes</code></pre>
+                </div>
+                <div>
+                    <p class="font-semibold text-neutral-900 dark:text-white">
+                        🍦 Scoop
+                    </p>
+                    <p class="text-neutral-600 dark:text-neutral-300">
+                        To install Beaver Notes on Windows using Scoop:
+                    </p>
+                    <pre
+                        class="mt-1 rounded-xl bg-neutral-100 dark:bg-neutral-800 p-2 font-mono overflow-x-auto"
+                    ><code>scoop bucket add extras && scoop install extras/beaver-notes</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Also on mobile (shown to desktop visitors) -->
+        <div
+            v-if="!isMobile"
+            class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3"
+        >
+            <span class="text-sm text-neutral-500 dark:text-neutral-400">
+                Also on mobile:
+            </span>
+            <a
+                href="https://testflight.apple.com/join/cspENsZ7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:text-amber-500 dark:hover:text-amber-400 transition"
+            >
+                <RiAppleFill class="w-4 h-4" />
+                TestFlight (iOS beta)
+            </a>
+            <span
+                class="text-neutral-300 dark:text-neutral-600 hidden sm:inline"
+                >·</span
+            >
+            <a
+                href="https://play.google.com/store/apps/details?id=com.beavernotes.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-700 dark:text-neutral-200 hover:text-amber-500 dark:hover:text-amber-400 transition"
+            >
+                Google Play (Android) - Coming Soon
+            </a>
         </div>
 
         <!-- Mobile Section -->
         <div v-if="isMobile" class="mt-8 space-y-4">
-            <div
-                class="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-lg"
+            <a
+                v-if="mobileOS === 'iOS'"
+                href="https://testflight.apple.com/join/cspENsZ7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 w-full px-6 py-3 bg-amber-400 text-white font-semibold rounded-xl shadow hover:bg-amber-400/90 transition-all active:scale-[0.97]"
             >
-                <p class="text-amber-800 dark:text-amber-200 font-semibold">
-                    🚧 Mobile App Coming Soon
-                </p>
-                <p class="text-amber-700 dark:text-amber-300 text-sm mt-2">
-                    We're reworking the mobile app and merging it into Beaver
-                    Notes. The beta will be available once ready.
-                </p>
-            </div>
+                <RiAppleFill class="w-5 h-5" />
+                Join the TestFlight beta
+            </a>
+            <a
+                v-else-if="mobileOS === 'Android'"
+                href="https://play.google.com/store/apps/details?id=com.beavernotes.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 w-full px-6 py-3 bg-amber-400 text-white font-semibold rounded-xl shadow hover:bg-amber-400/90 transition-all active:scale-[0.97]"
+            >
+                Get it on Google Play
+            </a>
+            <p class="text-neutral-500 dark:text-neutral-400 text-sm">
+                Beaver Notes for mobile is in active beta. Expect a few rough
+                edges while we finish it up.
+            </p>
         </div>
     </div>
 </template>
