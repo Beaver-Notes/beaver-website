@@ -9,41 +9,40 @@
             repeatedly steps through the list, compares adjacent elements, and
             swaps them if they are in the wrong order.
         </p>
-        <!-- Mirrors CodeBlockComponent: floating toolbar + gutter line numbers -->
-        <div class="relative">
+        <!-- Mirrors Beaver Notes code block node view: lazy chrome + gutter -->
+        <div class="codeblock-lazy relative">
             <div
-                class="absolute right-2 top-2 z-10 flex items-center gap-1 border rounded-xl px-2 py-1 bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-700"
+                class="absolute right-2 top-2 z-10 flex items-center gap-1 border rounded-lg px-2 py-1 bg-white dark:bg-neutral-900 border-neutral-200 dark:border-neutral-700"
+                contenteditable="false"
             >
-                <span class="text-xs text-neutral-500 dark:text-neutral-400">{{
-                    selectedLanguage || "auto"
-                }}</span>
-                <span class="border-r h-4 mx-0.5" />
+                <span class="text-xs text-neutral-500 dark:text-neutral-400 px-1 py-0.5">
+                    {{ selectedLanguage || "auto" }}
+                </span>
                 <button
-                    class="flex items-center justify-center rounded-md p-0.5 text-neutral-500 hover:bg-black/5 dark:text-neutral-400 dark:hover:bg-white/10 transition-colors"
+                    type="button"
+                    class="px-1 text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100"
                     aria-label="Copy code"
+                    title="Copy code"
                     @click="copyCode"
                 >
-                    <RiClipboardLine v-if="!copied" class="w-4 h-4" />
+                    <span v-if="!copied">⧉</span>
                     <RiCheckLine v-else class="w-4 h-4 text-green-500" />
                 </button>
             </div>
             <pre
-                class="grid overflow-auto text-sm leading-snug rounded-xl bg-neutral-100 dark:bg-neutral-800 p-0 pr-4"
+                class="codeblock-pre grid overflow-auto text-sm leading-snug rounded-lg border bg-neutral-50 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-200 p-0 pr-4"
                 style="grid-template-columns: auto minmax(0, 1fr)"
             ><span
-                    class="sticky left-0 z-[1] select-none text-right font-mono text-xs leading-snug px-3 mr-3 border-r border-neutral-300/50 dark:border-neutral-600/50 text-neutral-400 dark:text-neutral-500 bg-neutral-100 dark:bg-neutral-800"
+                    class="codeblock-gutter sticky left-0 z-[1] select-none text-right font-mono text-xs leading-snug px-3 mr-3 border-r border-neutral-300/50 dark:border-neutral-600/50 text-neutral-400 dark:text-neutral-500 bg-neutral-50 dark:bg-neutral-900"
                     aria-hidden="true"
                 ><span v-for="n in lineCount" :key="n" class="block">{{ n }}</span></span><code class="hljs text-sm font-mono min-w-0 py-2" v-html="highlightedCode"></code></pre>
         </div>
     </div>
-    <div
-        class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-b from-transparent to-white dark:to-neutral-900 pointer-events-none"
-    ></div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed } from "vue";
-import { RiClipboardLine, RiCheckLine } from "@remixicon/vue";
+import { RiCheckLine } from "@remixicon/vue";
 import { createLowlight, common } from "lowlight";
 import { toHtml } from "hast-util-to-html";
 

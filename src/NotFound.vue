@@ -13,17 +13,17 @@
                     />
                 </div>
             </div>
-            <p class="text-5xl font-semibold text-amber-500">404</p>
+            <p class="text-5xl font-semibold text-brand-ink">404</p>
             <h1
-                class="mt-4 text-2xl font-bold text-gray-900 dark:text-white"
+                class="mt-4 text-2xl font-bold text-ink"
             >
                 Looks like you took the wrong turn
             </h1>
             <div class="mt-10 flex items-center justify-center gap-x-6">
-                <a
-                    href="#"
-                    class="rounded-md bg-amber-500 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
-                    >Go back home</a
+                <router-link
+                    to="/"
+                    class="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-medium text-neutral-950 transition hover:bg-amber-300"
+                    >Go to the home page</router-link
                 >
             </div>
         </div>

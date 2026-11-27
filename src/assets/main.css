@@ -2,106 +2,178 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-    font-family: "Geist";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/assets/fonts/geist-sans-latin-400-normal.woff2") format("woff2");
+/* ── Design tokens ───────────────────────────────────────────────
+   Taken from the Beaver app (src/assets/css/style.css). Neutrals are the
+   app's own: bg white / #171717, cards neutral-50, borders neutral-200 / 750.
+   Space-separated RGB so Tailwind can apply opacity: bg-ink/5. */
+:root {
+    --bg: 255 255 255;
+    --surface: 250 250 250; /* neutral-50, the app's Card */
+    --line: 229 229 229; /* neutral-200 */
+    --ink: 23 23 23; /* neutral-900 */
+    --muted: 82 82 82; /* neutral-600 */
+    --faint: 115 115 115; /* neutral-500 */
+    --brand-ink: 180 83 9; /* amber-700: amber that passes contrast as text on white */
+
+    /* Motion and shadow tokens, copied from the app */
+    --motion-fast: 140ms;
+    --motion-base: 220ms;
+    --motion-slow: 300ms;
+    --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 0.8, 1);
+    --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --shadow-sm:
+        0px 0px 0px 1px rgba(0, 0, 0, 0.06),
+        0px 1px 2px -1px rgba(0, 0, 0, 0.06),
+        0px 2px 4px 0px rgba(0, 0, 0, 0.04);
+    --shadow-md:
+        0px 0px 0px 1px rgba(0, 0, 0, 0.06),
+        0px 2px 4px -1px rgba(0, 0, 0, 0.07),
+        0px 6px 12px 0px rgba(0, 0, 0, 0.05);
+    --text-dark: rgb(23 23 23);
 }
-@font-face {
-    font-family: "Geist";
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url("/assets/fonts/geist-sans-latin-500-normal.woff2") format("woff2");
-}
-@font-face {
-    font-family: "Geist";
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url("/assets/fonts/geist-sans-latin-600-normal.woff2") format("woff2");
-}
-@font-face {
-    font-family: "Geist";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("/assets/fonts/geist-sans-latin-700-normal.woff2") format("woff2");
-}
-@font-face {
-    font-family: "Geist Mono";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/assets/fonts/geist-mono-latin-400-normal.woff2") format("woff2");
-}
-@font-face {
-    font-family: "Geist Mono";
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url("/assets/fonts/geist-mono-latin-500-normal.woff2") format("woff2");
-}
-@font-face {
-    font-family: "Geist Mono";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("/assets/fonts/geist-mono-latin-700-normal.woff2") format("woff2");
+.dark {
+    --bg: 23 23 23; /* #171717, the app's dark background */
+    --surface: 35 35 35; /* the app's dark card bar: white at 5% on #171717 */
+    --line: 51 51 51; /* neutral-750 */
+    --ink: 255 255 255; /* the app uses pure white text in dark mode */
+    --muted: 163 163 163; /* neutral-400 */
+    --faint: 140 140 140;
+    --brand-ink: 251 191 36;
+    --shadow-sm:
+        0px 0px 0px 1px rgba(0, 0, 0, 0.4),
+        0px 1px 2px -1px rgba(0, 0, 0, 0.4),
+        0px 2px 4px 0px rgba(0, 0, 0, 0.3);
+    --shadow-md:
+        0px 0px 0px 1px rgba(0, 0, 0, 0.4),
+        0px 2px 4px -1px rgba(0, 0, 0, 0.45),
+        0px 6px 12px 0px rgba(0, 0, 0, 0.35);
+    --text-dark: white;
 }
 
 @layer base {
+    html {
+        color-scheme: light;
+        scroll-padding-top: 5.5rem;
+        background-color: rgb(var(--bg));
+    }
+    html.dark {
+        color-scheme: dark;
+    }
     body {
-        @apply font-sans antialiased;
+        @apply bg-bg font-sans text-ink antialiased;
+    }
+    ::selection {
+        background: rgb(var(--brand-ink) / 0.22);
     }
 }
 
-body {
-    @apply bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200;
+/* ── Type scale ──────────────────────────────────────────────────
+   The app's system stack, with the app's weights (semibold titles). Display
+   76 → 40, section 44 → 30, card 20, lead 19. */
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-wrap px-5 sm:px-8;
+    }
+    .display {
+        @apply font-semibold tracking-display text-ink;
+        font-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.75rem);
+        line-height: 1.02;
+        text-wrap: balance;
+    }
+    .h2 {
+        @apply font-semibold tracking-heading text-ink;
+        font-size: clamp(1.875rem, 1.3rem + 2vw, 2.75rem);
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+    .h3 {
+        @apply text-xl font-semibold tracking-tight text-ink;
+        line-height: 1.25;
+    }
+    .lead {
+        @apply text-muted;
+        font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
+        line-height: 1.6;
+        text-wrap: pretty;
+    }
+    .body {
+        @apply text-[15px] leading-relaxed text-muted;
+        text-wrap: pretty;
+    }
+    .hairline {
+        @apply border-line;
+    }
+    .section {
+        @apply py-24 sm:py-32;
+    }
 }
 
+/* ── App helpers, identical to the app's tailwind.css ──────────── */
 .hoverable {
     @apply hover:bg-neutral-800 hover:bg-opacity-5 dark:hover:bg-neutral-200 dark:hover:bg-opacity-5;
 }
 .bg-input {
-    @apply bg-black bg-opacity-5 hover:bg-opacity-10 dark:bg-neutral-200 dark:bg-opacity-5 dark:hover:bg-opacity-10 focus:ring-2;
+    @apply bg-neutral-800 bg-opacity-[2%] hover:bg-opacity-[4%] dark:bg-neutral-200 dark:bg-opacity-5 dark:hover:bg-opacity-10 focus:ring-1;
+}
+kbd {
+    font-family: inherit;
+    display: inline-block;
+    min-width: 28px;
+    @apply ml-1 rounded-md border bg-neutral-100 p-1 text-center text-sm text-neutral-600 dark:bg-neutral-600 dark:text-[color:var(--text-dark)];
+}
+.motion-press {
+    transition: transform var(--motion-fast) var(--ease-standard);
+}
+.motion-press:active {
+    transform: scale(0.98);
 }
 
 @layer utilities {
-    /* Hide scrollbar for Chrome, Safari and Opera */
     .no-scrollbar::-webkit-scrollbar {
         display: none;
     }
-    /* Hide scrollbar for IE, Edge and Firefox */
     .no-scrollbar {
-        -ms-overflow-style: none; /* IE and Edge */
-        scrollbar-width: none; /* Firefox */
+        -ms-overflow-style: none;
+        scrollbar-width: none;
     }
 }
 
-.border {
-    @apply border-neutral-300 dark:border-neutral-700;
+/* ── Motion ──────────────────────────────────────────────────────
+   One entrance on first paint (the hero). Everything else reacts to
+   the visitor. */
+.ease-out-expo {
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-/* ── Spring animation utilities (Apple Design) ── */
-/* Critically damped: no overshoot, smooth settle — default for UI */
+.hero-entrance {
+    animation: hero-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-entrance-delay {
+    animation: hero-in 800ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes hero-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 .spring-default {
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     transition-duration: 300ms;
 }
-/* Under-damped: slight overshoot — for momentum/flick interactions */
 .spring-bounce {
     transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
     transition-duration: 400ms;
 }
-/* Fast spring — for small反馈 like button press */
 .spring-fast {
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     transition-duration: 150ms;
 }
-/* Spring entrance — slides up and fades in */
 .spring-enter {
     animation: spring-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -115,7 +187,6 @@ body {
         transform: translateY(0) scale(1);
     }
 }
-/* Spring exit — slides down and fades out */
 .spring-exit {
     animation: spring-out 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -130,7 +201,6 @@ body {
     }
 }
 
-/* ── Reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -140,12 +210,8 @@ body {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-    .spring-default,
-    .spring-bounce,
-    .spring-fast {
-        transition-duration: 0.01ms !important;
-    }
-    .hero-entrance {
+    .hero-entrance,
+    .hero-entrance-delay {
         animation: none !important;
         opacity: 1 !important;
     }
@@ -155,24 +221,39 @@ body {
     }
 }
 
-/* ── Focus-visible for keyboard accessibility ── */
+/* ── Keyboard focus ────────────────────────────────────────────── */
 a:focus-visible,
 button:focus-visible,
-[role="button"]:focus-visible {
-    outline: 2px solid #fbbf24;
+[role="button"]:focus-visible,
+textarea:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+    outline: 2px solid rgb(var(--brand-ink));
     outline-offset: 2px;
-    border-radius: 4px;
 }
 
-/* ── Will-change hints for frequently animated elements ── */
 .sidebar-transition {
     will-change: width, transform;
 }
 .menu-spring-enter-active,
-.menu-spring-leave-active {
-    will-change: opacity, transform;
-}
+.menu-spring-leave-active,
 .tab-spring-enter-active,
 .tab-spring-leave-active {
     will-change: opacity, transform;
+}
+
+.stage {
+    border: 1px solid rgb(0 0 0 / 0.05);
+    background-color: rgb(245 245 245 / 0.7);
+    background-image:
+        radial-gradient(rgb(0 0 0 / 0.09) 1px, transparent 1px),
+        linear-gradient(135deg, rgb(251 191 36 / 0.1), rgb(251 191 36 / 0) 55%);
+    background-size: 18px 18px, auto;
+}
+:root.dark .stage {
+    border-color: rgb(255 255 255 / 0.06);
+    background-color: rgb(255 255 255 / 0.03);
+    background-image:
+        radial-gradient(rgb(255 255 255 / 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, rgb(251 191 36 / 0.08), rgb(251 191 36 / 0) 55%);
 }

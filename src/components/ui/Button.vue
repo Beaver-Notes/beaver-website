@@ -1,19 +1,20 @@
-<!-- eslint-disable vue/multi-word-component-names -->
 <template>
     <component
         :is="tag"
-        role="button"
-        class="ui-button h-10 relative transition focus:ring-1 ring-secondary active:scale-[0.97]"
+        class="ui-button inline-flex items-center justify-center h-10 relative transition-[transform,background-color,opacity] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ring-secondary"
         :class="[
             color ? color : variants[variant],
-            icon ? 'p-2' : 'py-2 px-4',
+            icon ? 'py-2 px-2' : 'py-2 px-4',
             circle ? 'rounded-full' : 'rounded-xl',
             {
                 'opacity-70': disabled,
                 'pointer-events-none': loading || disabled,
             },
         ]"
-        v-bind="{ disabled: loading || disabled, ...$attrs }"
+        v-bind="{
+            ...(tag === 'button' ? { disabled: loading || disabled } : {}),
+            ...$attrs,
+        }"
     >
         <span
             class="flex justify-center h-full items-center"
@@ -21,12 +22,18 @@
         >
             <slot></slot>
         </span>
-        <div v-if="loading" class="button-loading"></div>
+        <div v-if="loading" class="button-loading">
+            <ui-spinner
+                :color="variant === 'default' ? 'text-primary' : 'text-white'"
+            ></ui-spinner>
+        </div>
     </component>
 </template>
-
 <script>
+import UiSpinner from "./Spinner.vue";
+
 export default {
+    components: { UiSpinner },
     props: {
         icon: Boolean,
         disabled: Boolean,
@@ -61,8 +68,8 @@ export default {
 </script>
 <style>
 .ui-button {
-    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    transition-duration: 150ms;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--ease-standard);
 }
 .button-loading {
     position: absolute;

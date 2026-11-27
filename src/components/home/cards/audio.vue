@@ -21,7 +21,7 @@
     <div class="w-full flex justify-center">
         <!-- Mirrors Beaver-Notes AudioComponent: pill player, time, scrub bar, speed -->
         <div
-            class="mt-2 mb-2 w-full rounded-xl border bg-neutral-50 dark:bg-neutral-900 px-3 py-1.5"
+            class="bg-neutral-50 dark:bg-neutral-900 border rounded-xl w-full px-3 py-1.5"
             title="field-recording.mp3"
         >
             <div class="flex items-center gap-3 min-w-0">

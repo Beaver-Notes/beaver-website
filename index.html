@@ -3,13 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" />
-    <link href="src/assets/main.css" rel="stylesheet" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Beaver Website</title>
+    <meta
+      name="description"
+      content="Beaver Notes is an open-source workspace for notes, docs and teams. Encrypted on your device, with optional zero-knowledge sync. Free for macOS, Windows and Linux."
+    />
+    <meta property="og:title" content="Beaver Notes" />
+    <meta
+      property="og:description"
+      content="Open-source notes and docs, encrypted on your device. Sync only if you want to."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://beavernotes.com/" />
+    <meta property="og:image" content="https://beavernotes.com/logo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Beaver Notes" />
+    <meta
+      name="twitter:description"
+      content="Open-source notes and docs, encrypted on your device. Sync only if you want to."
+    />
+    <meta name="twitter:image" content="https://beavernotes.com/logo.png" />
+    <link rel="canonical" href="https://beavernotes.com/" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Set the theme before first paint so dark mode never flashes white.
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark =
+            saved === "dark" ||
+            (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>
-    <!-- Use type="module" for JavaScript to access import.meta -->
     <script type="module">
       if (import.meta.env.MODE === "production") {
         const script = document.createElement("script");

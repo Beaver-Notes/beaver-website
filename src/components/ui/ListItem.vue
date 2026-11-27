@@ -1,13 +1,13 @@
 <template>
   <component
     :is="tag"
-    class="ui-list-item rounded-xl flex items-center transition w-full focus:outline-none"
+    class="ui-list-item rounded-xl flex items-center transition-[background-color,color] w-full focus:outline-none"
     role="listitem"
     :class="[
       active
         ? 'bg-primary bg-opacity-10 text-primary dark:bg-secondary dark:bg-opacity-10 dark:text-secondary'
         : 'hoverable',
-      small ? 'p-2' : 'py-2 px-4',
+      'p-1.5',
       { 'pointer-events-none bg-opacity-75': disabled },
     ]"
   >

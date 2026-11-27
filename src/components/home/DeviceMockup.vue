@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onBeforeUnmount } from "vue";
 import {
     RiSideBarLine,
     RiAddFill,
@@ -33,52 +33,39 @@ import {
 } from "@remixicon/vue";
 const collapsed = ref(false);
 const isDark = ref(false);
+let observer = null;
 
 function toggleCollapsed() {
     collapsed.value = !collapsed.value;
 }
 
+// The mockup follows the site theme, so the navbar toggle and this one agree.
 function toggleDarkMode() {
     const html = document.documentElement;
-    if (html.classList.contains("dark")) {
-        html.classList.remove("dark");
-        isDark.value = false;
-        localStorage.setItem("theme", "light");
-    } else {
-        html.classList.add("dark");
-        isDark.value = true;
-        localStorage.setItem("theme", "dark");
+    const next = !html.classList.contains("dark");
+    html.classList.toggle("dark", next);
+    try {
+        localStorage.setItem("theme", next ? "dark" : "light");
+    } catch {
+        /* storage unavailable: the theme still applies for this visit */
     }
 }
 
 onMounted(() => {
     const html = document.documentElement;
-    const savedTheme = localStorage.getItem("theme");
-    const systemPrefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)",
-    ).matches;
-
-    if (savedTheme) {
-        isDark.value = savedTheme === "dark";
-    } else {
-        isDark.value = systemPrefersDark;
-    }
-
-    window
-        .matchMedia("(prefers-color-scheme: dark)")
-        .addEventListener("change", (e) => {
-            if (!localStorage.getItem("theme")) {
-                isDark.value = e.matches;
-            }
-        });
+    const sync = () => (isDark.value = html.classList.contains("dark"));
+    sync();
+    observer = new MutationObserver(sync);
+    observer.observe(html, { attributes: true, attributeFilter: ["class"] });
 });
+onBeforeUnmount(() => observer && observer.disconnect());
 </script>
 
 <template>
     <div class="relative w-full max-w-6xl mx-auto">
         <!-- Desktop mockup -->
         <div
-            class="hidden sm:block relative rounded-xl overflow-hidden shadow-2xl ring-1 ring-neutral-900/10 dark:ring-neutral-100/10"
+            class="hidden sm:block relative rounded-2xl overflow-hidden shadow-2xl ring-1 ring-neutral-900/10 dark:ring-neutral-100/10"
         >
             <!-- macOS titlebar -->
             <div
@@ -324,7 +311,7 @@ onMounted(() => {
                 >
                     <!-- NoteActions toolbar (desktop) -->
                     <div
-                        class="bg-white dark:bg-neutral-800 border overflow-x-auto no-scrollbar z-5 top-4 right-4 w-fit p-1 sticky self-end rounded-xl shadow-sm no-print max-w-content mr-4 mt-3"
+                        class="bg-white dark:bg-neutral-800 border overflow-x-auto no-scrollbar z-10 top-4 right-4 w-fit p-1 sticky self-end rounded-xl shadow-sm no-print max-w-content mr-4 mt-3"
                     >
                         <div
                             class="w-full h-full flex items-center justify-between gap-0.5"
@@ -378,8 +365,7 @@ onMounted(() => {
                     >
                         <!-- Title (contenteditable) -->
                         <div
-                            contenteditable="true"
-                            class="text-3xl outline-none block font-bold bg-transparent w-full mb-2 cursor-text text-neutral-900 dark:text-white"
+                            class="text-3xl outline-none block font-bold bg-transparent w-full mb-2 text-neutral-900 dark:text-white"
                         >
                             BIO 201 - Apiculture lecture
                         </div>
@@ -391,8 +377,7 @@ onMounted(() => {
 
                         <!-- NoteEditor content (contenteditable prose) -->
                         <div
-                            contenteditable="true"
-                            class="note-editor__content prose prose-stone dark:text-neutral-100 max-w-none outline-none cursor-text text-sm leading-relaxed mt-4 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:mt-5 [&_h2]:mb-2 [&_blockquote]:border-l-4 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-neutral-600 [&_blockquote]:dark:text-neutral-400 [&_kbd]:px-1.5 [&_kbd]:py-0.5 [&_kbd]:rounded [&_kbd]:bg-neutral-100 [&_kbd]:dark:bg-neutral-800 [&_kbd]:text-xs [&_kbd]:font-mono [&_kbd]:text-neutral-600 [&_kbd]:dark:text-neutral-400 [&_mark]:bg-[#E3B324]/30 [&_mark]:dark:bg-[#E3B324]/40 [&_mark]:rounded [&_mark]:text-inherit [&_img]:rounded-xl [&_img]:mx-auto"
+                            class="note-editor__content prose prose-stone dark:text-neutral-100 max-w-none outline-none text-sm leading-relaxed mt-4 [&_h2]:text-base [&_h2]:font-semibold [&_h2]:mt-5 [&_h2]:mb-2 [&_blockquote]:border-l-4 [&_blockquote]:border-primary [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-neutral-600 [&_blockquote]:dark:text-neutral-400 [&_kbd]:px-1.5 [&_kbd]:py-0.5 [&_kbd]:rounded [&_kbd]:bg-neutral-100 [&_kbd]:dark:bg-neutral-800 [&_kbd]:text-xs [&_kbd]:font-mono [&_kbd]:text-neutral-600 [&_kbd]:dark:text-neutral-400 [&_mark]:bg-[#E3B324]/30 [&_mark]:dark:bg-[#E3B324]/40 [&_mark]:rounded [&_mark]:text-inherit [&_img]:rounded-xl [&_img]:mx-auto"
                         >
                             <div class="bn-image-node">
                                 <div
@@ -560,10 +545,10 @@ onMounted(() => {
 
         <!-- Phone mockup — centered on mobile, positioned on the right on desktop -->
         <div
-            class="relative sm:absolute sm:-bottom-6 sm:-right-8 mx-auto sm:mx-0 mt-8 sm:mt-0 w-64 sm:w-64 z-5 drop-shadow-2xl pointer-events-none"
+            class="relative sm:absolute sm:-bottom-6 sm:-right-4 mx-auto sm:mx-0 mt-8 sm:mt-0 w-64 sm:w-64 z-10 drop-shadow-2xl pointer-events-none"
         >
             <div
-                class="rounded-3xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 border-2 border-neutral-300 dark:border-neutral-700 shadow-xl"
+                class="rounded-3xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 shadow-xl"
             >
                 <!-- Status bar -->
                 <div
@@ -619,8 +604,7 @@ onMounted(() => {
                     style="min-height: 280px; max-height: 420px"
                 >
                     <div
-                        contenteditable="true"
-                        class="text-4xl font-bold text-neutral-900 dark:text-white mb-1 outline-none cursor-text"
+                        class="text-4xl font-bold text-neutral-900 dark:text-white mb-1 outline-none"
                     >
                         Rome aug trip
                     </div>
@@ -629,8 +613,7 @@ onMounted(() => {
                         >#travel</span
                     >
                     <div
-                        contenteditable="true"
-                        class="prose prose-stone dark:text-neutral-100 max-w-none outline-none cursor-text leading-relaxed mt-2 [&_h2]:text-sm [&_h2]:font-semibold [&_h2]:mt-4 [&_h2]:mb-1.5 [&_p]:text-[13px] [&_p]:my-1 [&_ul]:text-[13px] [&_ul]:my-1 [&_ul]:pl-4 [&_li]:my-0.5"
+                        class="prose prose-stone dark:text-neutral-100 max-w-none outline-none leading-relaxed mt-2 [&_h2]:text-sm [&_h2]:font-semibold [&_h2]:mt-4 [&_h2]:mb-1.5 [&_p]:text-[13px] [&_p]:my-1 [&_ul]:text-[13px] [&_ul]:my-1 [&_ul]:pl-4 [&_li]:my-0.5"
                     >
                         <p>flights: booked, aug 12-19, 120€, landing at 6pm.</p>
 

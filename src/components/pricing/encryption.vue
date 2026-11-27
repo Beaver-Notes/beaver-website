@@ -1,7 +1,7 @@
 <template>
   <!-- Mirrors UnlockCard: vault lock, key input, unlock -->
   <div
-    class="w-full rounded-xl border border-neutral-200 bg-neutral-50 p-4 text-center dark:border-neutral-800 dark:bg-neutral-900"
+    class="w-full rounded-xl border border-neutral-200 bg-neutral-50 p-4 text-center dark:border-neutral-750 dark:bg-neutral-900"
   >
     <RiLockLine class="mx-auto h-6 w-6 text-neutral-400 dark:text-neutral-500" />
     <p class="mt-2 text-sm font-bold text-neutral-800 dark:text-neutral-100">
@@ -21,7 +21,7 @@
     </div>
     <button
       type="button"
-      class="mt-3 w-full rounded-xl bg-primary py-2 text-sm font-medium text-white transition hover:opacity-90 active:scale-[0.98]"
+      class="mt-3 w-full rounded-xl bg-primary py-2 text-sm font-medium text-neutral-900 motion-press transition hover:bg-primary/90"
     >
       Unlock
     </button>

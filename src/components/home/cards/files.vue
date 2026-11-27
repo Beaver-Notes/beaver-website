@@ -24,7 +24,7 @@
             class="bg-neutral-50 dark:bg-neutral-900 border p-3 rounded-xl flex items-center gap-3 w-full"
         >
             <div
-                class="w-12 h-12 shrink-0 rounded-xl overflow-hidden flex items-center justify-center bg-neutral-100 dark:bg-neutral-800"
+                class="w-12 h-12 shrink-0 rounded-lg overflow-hidden flex items-center justify-center"
             >
                 <RiFileLine class="w-6 h-6 text-neutral-500 dark:text-neutral-400" />
             </div>
@@ -36,10 +36,10 @@
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <button class="bg-input p-1 px-3 rounded-xl outline-none" aria-label="Download file">
+                <button class="bg-input p-1 px-3 rounded-lg outline-none" aria-label="Download file">
                     <RiDownloadLine class="w-6 h-6" />
                 </button>
-                <button class="bg-input p-1 px-3 rounded-xl outline-none" aria-label="Open file">
+                <button class="bg-input p-1 px-3 rounded-lg outline-none" aria-label="Open file">
                     <RiEyeLine class="w-6 h-6" />
                 </button>
             </div>
