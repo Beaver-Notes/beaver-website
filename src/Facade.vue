@@ -16,20 +16,26 @@ const scene = ref(null); // BeaverScene: the page talks to it through scene.cue(
 const now = ref(Date.now());
 let tick;
 
-const macUrl = `https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v${version.number}/Beaver.Notes_${version.number}_universal.dmg`;
+const release = (file) =>
+    `https://github.com/Beaver-Notes/Beaver-Notes/releases/download/v${version.number}/${file}`;
+const macUrl = release(`Beaver.Notes_${version.number}_universal.dmg`);
+const flatpakUrl = "https://flathub.org/en/apps/com.beavernotes.beavernotes";
+const windowsKind = ref("setup");
+const windowsBuilds = {
+    setup: [
+        { name: "x64", file: `Beaver.Notes_${version.number}_x64-setup.exe` },
+        { name: "ARM64", file: `Beaver.Notes_${version.number}_arm64-setup.exe` },
+    ],
+    portable: [
+        { name: "x64", file: `Beaver.Notes-${version.number}-portable-windows-x64.zip` },
+        { name: "ARM64", file: `Beaver.Notes-${version.number}-portable-windows-arm64.zip` },
+    ],
+};
+for (const builds of Object.values(windowsBuilds)) {
+    for (const b of builds) b.href = release(b.file);
+}
+
 const targets = {
-    Linux: {
-        date: new Date("2026-11-29T16:00:00Z"),
-        label: "Linux",
-        detail: "Flatpak on Flathub",
-        icon: RiTerminalBoxLine,
-    },
-    Windows: {
-        date: new Date("2026-12-02T16:00:00Z"),
-        label: "Windows",
-        detail: "Installer & portable",
-        icon: RiMicrosoftFill,
-    },
     iOS: {
         date: new Date("2026-12-04T16:00:00Z"),
         label: "iOS",
@@ -66,6 +72,26 @@ const cards = computed(() =>
                 detail: "Apple silicon & Intel",
                 href: macUrl,
                 icon: RiAppleFill,
+            };
+        }
+        if (name === "Linux") {
+            return {
+                name,
+                label: "Linux",
+                state: "ready",
+                detail: "Flatpak on Flathub",
+                href: flatpakUrl,
+                icon: RiTerminalBoxLine,
+            };
+        }
+        if (name === "Windows") {
+            return {
+                name,
+                label: "Windows",
+                state: "ready",
+                detail: "Installer & portable",
+                windows: true,
+                icon: RiMicrosoftFill,
             };
         }
         const t = targets[name];
@@ -141,19 +167,87 @@ onUnmounted(() => clearInterval(tick));
 
                 <template v-if="current.state === 'ready'">
                     <p class="mt-5 text-[15px] leading-relaxed text-muted">
-                        Universal app for Apple silicon and Intel.
+                        {{ current.detail }}.
                     </p>
-                    <div class="mt-6 flex justify-center">
+                    <div v-if="current.windows" class="mt-6">
+                        <div
+                            class="relative mx-auto grid w-full max-w-xs grid-cols-2 rounded-full border border-line bg-surface p-1"
+                            role="radiogroup"
+                            aria-label="Windows download type"
+                        >
+                            <div
+                                aria-hidden="true"
+                                class="absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-primary transition-transform duration-200 ease-out"
+                                :class="
+                                    windowsKind === 'portable'
+                                        ? 'translate-x-full'
+                                        : 'translate-x-0'
+                                "
+                            />
+                            <button
+                                v-for="k in ['setup', 'portable']"
+                                :key="k"
+                                type="button"
+                                role="radio"
+                                :aria-checked="windowsKind === k"
+                                class="relative z-10 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                                :class="
+                                    windowsKind === k
+                                        ? 'text-white'
+                                        : 'text-muted hover:text-ink'
+                                "
+                                @click="windowsKind = k"
+                            >
+                                {{ k === "setup" ? "Setup" : "Portable" }}
+                            </button>
+                        </div>
+                        <div class="mx-auto mt-4 grid w-full max-w-xs gap-3">
+                            <a
+                                v-for="b in windowsBuilds[windowsKind]"
+                                :key="b.file"
+                                :href="b.href"
+                                @mouseenter="scene?.cue('cta:hover')"
+                                @focus="scene?.cue('cta:hover')"
+                                @click="scene?.cue('cta:click')"
+                                class="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-6 text-base font-medium text-white transition-[transform,background-color] duration-150 hover:bg-primary/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+                            >
+                                <RiDownloadLine
+                                    class="h-5 w-5 shrink-0"
+                                    aria-hidden="true"
+                                />
+                                <span>{{ b.name }}</span>
+                            </a>
+                        </div>
+                    </div>
+                    <div v-else class="mt-6 flex justify-center">
                         <a
                             :href="current.href"
+                            :target="
+                                current.name === 'Linux' ? '_blank' : undefined
+                            "
+                            :rel="
+                                current.name === 'Linux'
+                                    ? 'noopener noreferrer'
+                                    : undefined
+                            "
                             @mouseenter="scene?.cue('cta:hover')"
                             @focus="scene?.cue('cta:hover')"
                             @click="scene?.cue('cta:click')"
-                            class="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-primary px-6 text-base font-medium text-neutral-900 transition-[transform,background-color] duration-150 hover:bg-primary/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+                            class="inline-flex h-12 items-center justify-center gap-2.5 rounded-xl bg-primary px-6 text-base font-medium text-white transition-[transform,background-color] duration-150 hover:bg-primary/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
                         >
-                            <RiAppleFill class="h-5 w-5" aria-hidden="true" />
-                            Download for Mac
-                            <span class="text-sm text-neutral-900/65"
+                            <component
+                                :is="current.icon"
+                                class="h-5 w-5"
+                                aria-hidden="true"
+                            />
+                            {{
+                                current.name === "Linux"
+                                    ? "Get on Flathub"
+                                    : `Download for ${current.label}`
+                            }}
+                            <span
+                                v-if="current.name === 'macOS'"
+                                class="text-sm text-white/80"
                                 >v{{ version.number }}</span
                             >
                         </a>
