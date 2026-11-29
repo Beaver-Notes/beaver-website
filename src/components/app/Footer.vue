@@ -28,15 +28,11 @@ const columns = computed(() =>
             items: [
                 { name: "Privacy", to: "/privacy" },
                 { name: "Terms", to: "/terms" },
+                { name: "Support", to: "/support" },
                 { name: "Contact", href: "mailto:danielerolli@proton.me" },
             ],
         },
-    ]
-        .map((col) => ({
-            ...col,
-            items: col.items.filter((item) => item.href || item.to === "/privacy" || item.to === "/terms"),
-        }))
-        .filter((col) => col.items.length),
+    ].filter((col) => col.items.length),
 );
 </script>
 
