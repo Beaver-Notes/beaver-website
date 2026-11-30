@@ -13,7 +13,7 @@
     "@remixicon/vue": "^4.9.0",
     "@tailwindcss/typography": "^0.5.20",
     "autoprefixer": "^10.4.20",
-    "axios": "^1.16.0",
+    "axios": "^1.18.0",
     "hast-util-to-html": "^9.0.5",
     "katex": "0.16.21",
     "lowlight": "^3.3.0",
