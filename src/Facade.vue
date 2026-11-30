@@ -37,13 +37,13 @@ for (const builds of Object.values(windowsBuilds)) {
 
 const targets = {
     iOS: {
-        date: new Date("2026-12-04T16:00:00Z"),
+        date: new Date("2026-12-07T16:00:00Z"),
         label: "iOS",
         detail: "Appstore",
         icon: RiAppleFill,
     },
     Android: {
-        date: new Date("2026-12-07T16:00:00Z"),
+        date: new Date("2026-12-10T16:00:00Z"),
         label: "Android",
         detail: "Google Play",
         icon: RiGooglePlayFill,
