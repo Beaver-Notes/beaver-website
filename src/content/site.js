@@ -48,6 +48,6 @@ export const stats = {
 };
 
 export const version = {
-    number: "5.0.0",
-    date: "November 27, 2026",
+    number: "5.0.1",
+    date: "December 1, 2026",
 };
